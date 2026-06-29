@@ -1,0 +1,137 @@
+-- تأمين تحميل اللعبة
+if not game:IsLoaded() then game.Loaded:Wait() end
+
+-- تحميل مكتبة Rayfield
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+-- النافذة الرئيسية (نظام تحقق بكود zxd-mahdi مع واجهة مخصصة)
+local Window = Rayfield:CreateWindow({
+   Name = "mahdi||تيك توك 1klov1",
+   LoadingTitle = "جاري شحن محرك السرعة 211...",
+   LoadingSubtitle = "المطور Mahdi🍃",
+   ConfigurationSaving = { Enabled = false },
+   Discord = { Enabled = false },
+   KeySystem = true,
+   KeySettings = {
+      Title = "دخل الكود لين مهدي كاعد يباوعلك😼",  -- تم تغيير العنوان حسب طلبك
+      Subtitle = "",
+      Note = "",
+      FileName = "zxd_rocket_211",
+      SaveKey = true,
+      GrabKeyFromUrl = false,
+      Key = {"zxd-mahdi"}
+   }
+})
+
+local Players = game:GetService("Players")
+local Player = Players.LocalPlayer
+local Workspace = game:GetService("Workspace")
+
+-- متغير التحكم (الخيار الوحيد الآن)
+local radarTrack211 = false
+local customSpeed = 211
+
+-- ==========================================
+-- 1. تبويب الميزات الأساسية
+-- ==========================================
+local MainTab = Window:CreateTab("الميزات الأساسية 🌐", 4483362458)
+
+MainTab:CreateToggle({
+   Name = "كؤس قيد التكملة 🏆",
+   CurrentValue = false,
+   Flag = "radarTrack211",
+   Callback = function(Value)
+      radarTrack211 = Value
+      if radarTrack211 then
+         startSpeedLoop()
+      else
+         cleanup()
+      end
+   end
+})
+
+-- دالة التشغيل (بدون الخيار الثاني)
+function startSpeedLoop()
+   task.spawn(function()
+      local char = Player.Character
+      local hrp = char and char:FindFirstChild("HumanoidRootPart")
+      if not hrp then return end
+
+      local startCFrame = hrp.CFrame
+
+      local gyro = hrp:FindFirstChild("ZXD_Gyro_211") or Instance.new("BodyGyro", hrp)
+      gyro.Name = "ZXD_Gyro_211"
+      gyro.MaxTorque = Vector3.new(5e4, 5e4, 5e4)
+      gyro.CFrame = startCFrame
+
+      local vel = hrp:FindFirstChild("ZXD_Velocity_211") or Instance.new("BodyVelocity", hrp)
+      vel.Name = "ZXD_Velocity_211"
+      vel.MaxForce = Vector3.new(5e4, 5e4, 5e4)
+
+      while radarTrack211 do
+         vel.Velocity = Vector3.zero
+         hrp.CFrame = startCFrame
+         gyro.CFrame = startCFrame
+         task.wait(0.2)
+
+         vel.Velocity = Vector3.new(0, 0, customSpeed)
+         task.wait(0.5)
+
+         vel.Velocity = Vector3.new(-customSpeed, 0, customSpeed * 0.1)
+         task.wait(0.2)
+
+         vel.Velocity = Vector3.new(0, 15, customSpeed)
+         task.wait(0.6)
+
+         local targetPlatform = nil
+         for _, v in pairs(Workspace:GetDescendants()) do
+            if v:IsA("BasePart") and (string.find(v.Name, "300") or string.find(string.lower(v.Name), "win") or string.find(v.Name, "trophy") or string.find(v.Name, "cup") or string.find(v.Name, "كأس")) then
+               targetPlatform = v
+               break
+            end
+         end
+
+         if targetPlatform then
+            while radarTrack211 and targetPlatform do
+               local safeHighPosition = targetPlatform.Position + Vector3.new(0, 12, 0)
+               local dir = (safeHighPosition - hrp.Position).Unit
+               vel.Velocity = dir * customSpeed
+               if (hrp.Position - safeHighPosition).Magnitude < 10 then
+                  vel.Velocity = Vector3.new(0, -10, 0)
+                  break
+               end
+               task.wait(0.01)
+            end
+         else
+            vel.Velocity = Vector3.new(0, 5, customSpeed)
+         end
+
+         task.wait(1.5)
+      end
+
+      pcall(function()
+         if hrp:FindFirstChild("ZXD_Gyro_211") then hrp.ZXD_Gyro_211:Destroy() end
+         if hrp:FindFirstChild("ZXD_Velocity_211") then hrp.ZXD_Velocity_211:Destroy() end
+      end)
+   end)
+end
+
+function cleanup()
+   pcall(function()
+      local hrp = Player.Character and Player.Character:FindFirstChild("HumanoidRootPart")
+      if hrp then
+         if hrp:FindFirstChild("ZXD_Gyro_211") then hrp.ZXD_Gyro_211:Destroy() end
+         if hrp:FindFirstChild("ZXD_Velocity_211") then hrp.ZXD_Velocity_211:Destroy() end
+      end
+   end)
+end
+
+-- ==========================================
+-- 2. تبويب الإعدادات (التوقيع)
+-- ==========================================
+local SettingsTab = Window:CreateTab("الإعدادات ⚙️", 4483362458)
+
+SettingsTab:CreateLabel({
+   Name = "🔒 سكربت موثوق من Mahdi🍃",
+   Flag = "CreditLabel"
+})
